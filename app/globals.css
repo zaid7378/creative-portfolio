@@ -1,26 +1,154 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-surface: #fdfdfb;
+  --color-ink: #191510;
+  --color-chrome: #ece3d1;
+  --color-blue: #2b57d6;
+  --color-cyan: #b7c6ef;
+  --color-yellow: #f7c948;
+  --color-yellow-soft: #f3e2ad;
+  --color-magenta: #ff4d8d;
+  --color-pink-soft: #ffc6da;
+  --color-green: #16b06a;
+  --color-mint: #a9dfc6;
+  --color-orange: #ff6a35;
+
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-handjet), "Arial Black", sans-serif;
+  --font-hand: var(--font-justme), "Comic Sans MS", cursive;
+  --font-mono: var(--font-dmmono), ui-monospace, monospace;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-yellow);
+  color: var(--color-ink);
+}
+
+/* Lined-paper background */
+@utility paper-grid {
+  background-color: var(--color-surface);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 33px,
+    rgb(25 21 16 / 0.16) 33px,
+    rgb(25 21 16 / 0.16) 34px
+  );
+}
+
+/* Hand-drawn wobbly box */
+@utility doodle-box {
+  border-radius: 255px 15px 225px / 15px 225px 15px 255px;
+}
+
+/* Heavy Handjet display face */
+@utility display {
+  font-family: var(--font-display);
+  font-variation-settings: "ELGR" 1, "ELSH" 7;
+  font-weight: 800;
+}
+
+/* Rough torn-paper edges */
+@utility rough-a {
+  clip-path: polygon(2% 6%, 12% 0%, 25% 4%, 40% 1%, 55% 5%, 70% 0%, 85% 4%, 98% 1%, 96% 15%, 100% 30%, 97% 45%, 100% 60%, 96% 75%, 99% 90%, 97% 98%, 85% 96%, 70% 100%, 55% 96%, 40% 100%, 25% 95%, 12% 100%, 3% 97%, 1% 85%, 4% 70%, 0% 55%, 3% 40%, 0% 25%, 2% 12%);
+}
+@utility rough-b {
+  clip-path: polygon(1% 8%, 10% 2%, 22% 6%, 35% 0%, 48% 5%, 62% 1%, 76% 6%, 90% 1%, 99% 6%, 97% 20%, 100% 35%, 98% 50%, 100% 66%, 97% 80%, 99% 94%, 88% 98%, 74% 94%, 60% 99%, 46% 95%, 32% 100%, 18% 96%, 6% 99%, 2% 88%, 5% 74%, 1% 60%, 4% 46%, 0% 32%, 3% 18%);
+}
+@utility rough-c {
+  clip-path: polygon(3% 3%, 16% 1%, 28% 5%, 44% 0%, 58% 4%, 72% 1%, 84% 5%, 97% 2%, 100% 18%, 96% 32%, 100% 48%, 97% 64%, 100% 80%, 96% 94%, 98% 99%, 84% 95%, 68% 100%, 52% 96%, 38% 100%, 22% 95%, 8% 99%, 1% 92%, 4% 78%, 0% 62%, 3% 48%, 0% 34%, 4% 20%, 1% 8%);
+}
+@utility tape-shape {
+  clip-path: polygon(2% 10%, 40% 4%, 98% 8%, 96% 30%, 100% 50%, 96% 70%, 99% 92%, 60% 96%, 8% 93%, 4% 71%, 0% 50%, 4% 30%);
+}
+
+/* Sticky-note with folded corner */
+@utility note-fold {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    border-bottom: 15px solid rgb(25 21 16 / 0.22);
+    border-left: 15px solid transparent;
+  }
+}
+
+/* Washi tape sheen */
+@utility tape-strip {
+  opacity: 0.8;
+  filter: drop-shadow(0 1.5px 1px rgb(25 21 16 / 0.22));
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, #ffffff6b 0%, #fff0 34%, #ffffff2e 60%, #fff0 86%);
+  }
+}
+
+/* Film grain overlay */
+.grain {
+  opacity: 0.1;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Pre-loader ---------- */
+@keyframes splash-out {
+  to { opacity: 0; visibility: hidden; }
+}
+@keyframes splash-in {
+  to { opacity: 1; transform: none; }
+}
+.splash { animation: splash-out 0.45s 1.7s forwards; }
+.splash-b1 { animation: splash-out 10ms linear 0.9s forwards; }
+.splash-b2 { opacity: 0; animation: splash-in 10ms linear 0.9s forwards; }
+.splash-char { opacity: 0; transform: translateY(0.3em); animation: splash-in 0.22s forwards; }
+
+/* ---------- Ambient loops ---------- */
+@keyframes wobble {
+  0%, 100% { transform: rotate(6deg); }
+  50% { transform: rotate(-5deg); }
+}
+@keyframes emoji-swap {
+  0%, 48% { opacity: 1; }
+  52%, 98% { opacity: 0; }
+  100% { opacity: 1; }
+}
+.wobble { animation: wobble 2.8s ease-in-out infinite; }
+@keyframes blink {
+  0%, 91%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.12); }
+}
+.blink { animation: blink 4.4s ease-in-out infinite; }
+.spin-slow { animation: spin 9s linear infinite; }
+.emoji-a { animation: emoji-swap 4.4s ease-in-out infinite; }
+.emoji-b { opacity: 0; animation: emoji-swap 4.4s ease-in-out -2.2s infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .splash { display: none; }
+  .wobble, .spin-slow, .emoji-a, .blink { animation: none; }
+  .emoji-b { animation: none; opacity: 0; }
+}
+
+/* Hanging ID badge swing */
+@keyframes swing {
+  0%, 100% { transform: rotate(3deg); }
+  50% { transform: rotate(-3deg); }
+}
+.swing { transform-origin: 50% 0; animation: swing 3.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .swing { animation: none; }
 }
